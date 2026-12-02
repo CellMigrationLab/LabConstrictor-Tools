@@ -35,6 +35,7 @@ PROGRESS_MAXIMUM = 100  # progress is reported to hosts as current/maximum on th
 PROGRESS_HALF = 0.5  # added before flooring: a tie rounds up
 PS_TIMEOUT_S = 10  # listing the worker's process group at exit
 ORPHAN_GRACE_S = 10.0  # after the host disappears, how long a running tool gets to notice and stop
+EXIT_GRACE_S = 3.0  # after stdin closed and the last task ended: how long the normal shutdown may take before the worker leaves anyway
 
 
 def _whole_percent(fraction: float) -> int:
@@ -94,8 +95,41 @@ class Worker:
             item = pending.get()
             if item is None:  # stdin closed: exit once the current task has stopped
                 self._end_process_group()
+                self._leave_within_grace()
                 return
             self._run_task(*item)
+
+    def _leave_within_grace(self) -> None:
+        """Make sure the worker is gone EXIT_GRACE_S after it starts to exit.
+
+        Python waits for every non-daemon thread before it exits. A tool's library can leave one running after the tool
+        returned (PyTorch Lightning, CUDA), and the worker then never exits on its own: the host waits its close timeout
+        and kills it (Fiji: exit 137 after 10 s, on every run). The normal shutdown still runs (logs, coverage); a daemon
+        timer ends the process if it has not finished by then, and says which threads were left running.
+        """
+
+        def leave() -> None:
+            lingering = [
+                t.name for t in threading.enumerate() if not t.daemon and t is not threading.main_thread()
+            ]
+            self._complain(
+                "still running %.0f s after the host closed the connection, because of %d thread(s) a tool left behind "
+                "(%s); leaving without waiting for them",
+                EXIT_GRACE_S, len(lingering), ", ".join(lingering) or "none found",
+            )  # fmt: skip
+            log.warning(
+                "worker: left without waiting for thread(s) a tool left behind: %s", ", ".join(lingering)
+            )
+            for stream in (sys.stdout, sys.stderr):
+                try:
+                    stream.flush()
+                except (OSError, ValueError):  # the pipe is already closed: nobody is listening
+                    pass
+            os._exit(0)
+
+        timer = threading.Timer(EXIT_GRACE_S, leave)
+        timer.daemon = True
+        timer.start()
 
     @staticmethod
     def _complain(text: str, *args: object) -> None:
