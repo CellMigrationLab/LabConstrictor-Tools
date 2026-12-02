@@ -209,7 +209,7 @@ The worker releases every mapping before it sends the terminal answer, so the ho
 
 ### Process lifetime
 * Tools run on the worker's main thread. stdin is read on a helper thread; on Windows by polling, never a blocking read, because native libraries touch the stdin handle while they load and a pending read would deadlock them.
-* Closing stdin means "the host is gone": running tools are asked to cancel and the worker exits within 10 s.
+* Closing stdin means "the host is gone": running tools are asked to cancel and the worker exits within 10 s. With no task running it exits within 3 s, also when a tool's library left a thread running (the worker then names those threads on stderr and in the log, and leaves without waiting for them).
 * Nothing a tool starts outlives the worker. On Windows the worker puts them in a kill-on-close job object. On POSIX the worker makes itself the leader of its own process group at start (`setsid`, so no host has to) and, as its last act, sends SIGKILL to every other process of that group (found with `ps`; if that fails, it kills the whole group, itself included).
 
 ## Registry
