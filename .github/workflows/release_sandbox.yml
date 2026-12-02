@@ -256,7 +256,7 @@ jobs:
         if: runner.os == 'Windows' && env.HAS_TOOLS == 'true'
         run: |
           ok() { if [ "$2" = 0 ]; then echo "CHECK $1 PASS $3"; else echo "CHECK $1 FAIL $3"; fi | tee -a checks_install.txt; }
-          "$PY" -m labconstrictor_tools list | tee w3_list.txt | head -2
+          "$PY" -m labconstrictor_tools list > w3_list.txt; head -2 w3_list.txt   # not `| tee | head`: head leaving early is SIGPIPE (141) under pipefail
           grep -Fq "$APP_NAME  ($TAG)" w3_list.txt; ok W3_list_shows_the_real_version $? "$(head -1 w3_list.txt)"
           "$PY" - <<'PYEOF'
           import json, os, time
@@ -439,7 +439,7 @@ jobs:
           if [ $RC = 0 ]; then echo "CHECK 7_old_release_installer_succeeds PASS" | tee -a checks_update.txt; else echo "CHECK 7_old_release_installer_succeeds FAIL exit=$RC: $(grep -m1 ERROR install_old.out)" | tee -a checks_update.txt; fi
           mkdir -p "$UPD_DIR/user_notebooks" "$LC_HOME/results/user_own_folder_kept" "$H/${APP_NAME}_user_data"
           echo mine > "$UPD_DIR/user_notebooks/my_work.txt"; echo mine > "$LC_HOME/results/user_own_folder_kept/keep.txt"; echo mine > "$H/${APP_NAME}_user_data/keep.txt"
-          "$UPD_PY" -m labconstrictor_tools list 2>&1 | head -3
+          "$UPD_PY" -m labconstrictor_tools list > upd_list.txt 2>&1; head -3 upd_list.txt   # see W3: no pipe into head under pipefail
           exit 0
       - name: (7) Install the OLD release into a new prefix and make user data (Windows)
         if: inputs.old_tag != '' && runner.os == 'Windows'
