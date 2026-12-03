@@ -209,7 +209,7 @@ Not covered: Fiji and QuPath on macOS and Windows (their GUI test runners need X
 
 ### Which apps and hosts the sandbox covers today
 
-The discovery rule (feature `app_hosts_v1`; [PROTOCOL.md](PROTOCOL.md#app-hosts-which-host-lists-an-app)) gives this matrix for the apps the sandbox knows: CellTracksColab hidden from Napari, Fiji and QuPath (notebook only); Guess the Condition, Playground and NucleiSky listed in all three; VLab4Mic listed in Napari and Fiji, not in QuPath. The sandbox reads the expectation from `tests/release_sandbox/expected_hosts.json` (the contract for the host drivers is in [tests/release_sandbox/README.md](https://github.com/CellMigrationLab/LabConstrictor-Tools/blob/main/tests/release_sandbox/README.md)). What the workflow can assert (read from `release_sandbox.yml` and `tests/release_sandbox/`, 14 Oct 2026):
+The discovery rule (feature `app_hosts_v1`; [PROTOCOL.md](PROTOCOL.md#app-hosts-which-host-lists-an-app)) gives this matrix for the apps the sandbox knows: CellTracksColab hidden from Napari, Fiji and QuPath (notebook only); Guess the Condition, Playground, NucleiSky and StarDist2D listed in all three; VLab4Mic and LabConstrictor-CAREamics listed in Napari and Fiji, not in QuPath. The sandbox reads the expectation from `tests/release_sandbox/expected_hosts.json` (the contract for the host drivers is in [tests/release_sandbox/README.md](https://github.com/CellMigrationLab/LabConstrictor-Tools/blob/main/tests/release_sandbox/README.md)). What the workflow can assert (read from `release_sandbox.yml` and `tests/release_sandbox/`, 14 Oct 2026):
 
 | Item | Today |
 |---|---|

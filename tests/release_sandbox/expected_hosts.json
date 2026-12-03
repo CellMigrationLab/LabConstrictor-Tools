@@ -22,6 +22,16 @@
       "hosts": ["notebook", "napari", "fiji"],
       "tools_module": "required"
     },
+    "StarDist2D": {
+      "repo": "CellMigrationLab/Stardist2D",
+      "hosts": ["notebook", "napari", "fiji", "qupath"],
+      "tools_module": "required"
+    },
+    "LabConstrictor-CAREamics": {
+      "repo": "guijacquemet/LabConstrictor-CAREamics",
+      "hosts": ["notebook", "napari", "fiji"],
+      "tools_module": "required"
+    },
     "CellTracksColab": {
       "repo": "CellMigrationLab/CellTracksColab",
       "hosts": ["notebook"],
