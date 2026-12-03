@@ -18,7 +18,7 @@ on:
       tag:
         description: "Release tag under test (its installers are downloaded)"
         required: true
-        default: "0.0.3"
+        default: "0.0.7"   # the newest release of the default app, LabConstrictor-Playground
       old_tag:
         description: "Optional older release of the SAME app for the update test (empty: no update test)"
         required: false
@@ -26,7 +26,7 @@ on:
       tools_pin:
         description: "Tag of labconstrictor-tools the installed app must carry (empty: not checked)"
         required: false
-        default: v0.3.0-alpha.1
+        default: v0.3.0-alpha.2   # the Tools that Playground 0.0.7 ships (its post_install LC_TOOLS_PIN)
       expected_hosts:
         description: "Hosts that must list the app, comma separated (empty: the row of this app in tests/release_sandbox/expected_hosts.json; an app without a row fails the run)"
         required: false
