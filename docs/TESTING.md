@@ -68,7 +68,7 @@ Run a slice: `LC_ROUNDTRIP_FILTER='echo_bounded' python -m unittest test_roundtr
 | `smoke_migration` | `app_ref` | `main` of `CellMigrationLab/NucleiSky` (its bridge, `nucleisky_lc_tools`, is on `main`; the old default, the branch `claude/merge-bridge-test`, no longer exists, checked 6 Nov 2026; `.github/workflows/smoke_migration.yml` lines 31 and 67) |
 | `smoke_migration` | `old_template_ref` | a commit (`900d0cac...`, template 0.1.15): fixed |
 | `release_sandbox` | `napari_ref`, `fiji_ref`, `qupath_ref` | `main` of `LabConstrictor-napari`, `LabConstrictor-Fiji`, `labconstrictor-qupath`; pass a tag to pin `fiji_ref` and `qupath_ref` (they go to `git clone --branch`: a branch or a tag, not a commit). `napari_ref` is put into `.../archive/<napari_ref>.zip` (`release_sandbox.yml`, step "Napari host check"), which GitHub resolves for a branch and for a tag (checked with `curl` for `main` and for a tag of this repository, not by a sandbox run) |
-| `release_sandbox` | `tools_pin`, `tag` | the tag `v0.3.0-alpha.1` of Tools, a release tag of the app: fixed |
+| `release_sandbox` | `tools_pin`, `tag` | defaults `v0.3.0-alpha.2` and `0.0.7`: the newest LabConstrictor-Playground release and the Tools it ships; pass both for another app or release |
 
 Third-party actions (not by GitHub) are pinned by full commit SHA with the version in a comment (today only `conda-incubator/setup-miniconda`); GitHub's own `actions/*` are pinned by major tag. Their pip dependencies in the sandbox are not pinned.
 
