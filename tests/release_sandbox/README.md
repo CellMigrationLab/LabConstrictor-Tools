@@ -14,8 +14,8 @@ needs a row in the same PR that adds it to the matrix.
 
 | App (construct.yaml name) | hosts | Napari | Fiji | QuPath | tools module |
 |---|---|---|---|---|---|
-| LabConstrictorPlayground, NucleiSky, GuessTheCondition | notebook, napari, fiji, qupath | listed | listed | listed | required |
-| VLab4Mic | notebook, napari, fiji | listed | listed | **not listed** | required |
+| LabConstrictorPlayground, NucleiSky, GuessTheCondition, StarDist2D | notebook, napari, fiji, qupath | listed | listed | listed | required |
+| VLab4Mic, LabConstrictor-CAREamics | notebook, napari, fiji | listed | listed | **not listed** | required |
 | CellTracksColab | notebook | **not listed** | **not listed** | **not listed** | required (ships the bridge module, hidden from the hosts) |
 
 `tests/test_release_sandbox_hosts.py` keeps this file equal to the matrix, to the reference function and to the vectors of

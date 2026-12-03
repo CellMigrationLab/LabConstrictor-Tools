@@ -24,8 +24,10 @@ import expected_hosts  # noqa: E402  (the sandbox folder is not a package)
 MATRIX = {
     "CellTracksColab": {"napari": "not_listed", "fiji": "not_listed", "qupath": "not_listed"},
     "GuessTheCondition": {"napari": "listed", "fiji": "listed", "qupath": "listed"},
+    "LabConstrictor-CAREamics": {"napari": "listed", "fiji": "listed", "qupath": "not_listed"},
     "LabConstrictorPlayground": {"napari": "listed", "fiji": "listed", "qupath": "listed"},
     "NucleiSky": {"napari": "listed", "fiji": "listed", "qupath": "listed"},
+    "StarDist2D": {"napari": "listed", "fiji": "listed", "qupath": "listed"},
     "VLab4Mic": {"napari": "listed", "fiji": "listed", "qupath": "not_listed"},
 }
 
