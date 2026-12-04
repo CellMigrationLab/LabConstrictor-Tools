@@ -418,6 +418,8 @@ def describe_tool(t: Tool) -> ToolSchema:
     schema: ToolSchema = {"id": t.id, "label": t.label, "inputs": ins, "outputs": outs}
     if desc:
         schema["description"] = desc
+    if not t.run_again:  # written only when False: a missing key is the default (the form comes back)
+        schema["run_again"] = False
     return schema
 
 

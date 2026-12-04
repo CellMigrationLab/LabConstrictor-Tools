@@ -179,6 +179,7 @@ The cases file is checked before anything runs: an unknown or misspelled key (`m
 | a dropdown whose options depend on earlier input | a `str` parameter with `ChoicesFrom("tool_that_lists_them", depends=[...])`; that tool returns `Scalars` with `{"choices": [...]}` |
 | a field that must not keep its last value | `ClearAfterRun()` |
 | each run to replace the last result instead of piling up layers or windows | `Replace()` on the output (people keep a result by renaming it) |
+| the form not to come back after a run (a long training, a one-off check) | `@tool("...", run_again=False)` |
 | to work on one channel of a multi-channel image | `Annotated[Image, Axes("YX"), PickChannel()]`; without it, a multi-channel image reaches a 2D tool as 3D and is refused |
 | a long form with optional sections | `Group("...")` and `Collapsed()`, or `Advanced()` for rarely used settings |
 | to mark objects found in an image | return `PointsOut` (columns `y`, `x`, then any properties) |

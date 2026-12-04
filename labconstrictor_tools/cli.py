@@ -284,7 +284,8 @@ def cmd_check(args: argparse.Namespace) -> int:
         print("✖ module %s declares no tools (is the @tool decorator applied?)" % args.module)
         return 1
     for tool in schema["tools"]:
-        print("✔ %-22s %s" % (tool["id"], tool["label"]))
+        again = "   [form not shown again after a run]" if tool.get("run_again") is False else ""
+        print("✔ %-22s %s%s" % (tool["id"], tool["label"], again))
         for p in tool["inputs"]:
             print(
                 "      in  %-24s %-8s %s%s"

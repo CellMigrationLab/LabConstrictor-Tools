@@ -54,6 +54,7 @@ Tool markers define a tool's inputs and outputs and how the plugins present them
 |---|---|
 | `ClearAfterRun()` | after a successful run the parameter goes back to its default (or unset) |
 | `Replace()` | a new run replaces the previous result of this output instead of adding another |
+| `@tool("...", run_again=False)` | for the whole tool: after a successful run the form is not shown again (Fiji brings it back by default, with the last values); for a tool seldom run twice in a row, such as a long training |
 
 ## Errors and progress
 
