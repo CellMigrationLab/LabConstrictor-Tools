@@ -7,7 +7,7 @@ The contract between a host plugin (napari, Fiji, QuPath) and an app's tools: th
 
 ```
 { "protocol": 1, "application": str, "version": str, "tools_version"?: str, "features"?: [str],
-  "tools": [ { "id", "label", "description"?,
+  "tools": [ { "id", "label", "description"?, "run_again"?,
                "inputs":  [ { "name", "label", "type", "required", "default"?, "description"?, "choices"?,
                               "minimum"?, "maximum"?, "unit"?, "axes"?, "pixel_size_of"?, "nullable"?, "group"?, "advanced"?, "enabled_when"?, "group_collapsed"?, "clear_after_run"?, "choices_from"?, "pick_channel"? } ],
                "outputs": [ { "name", "type", "axes"?, "display"?: {"apply_to", "relative_to"?}, "replace"? } ] } ] }
@@ -16,6 +16,8 @@ The contract between a host plugin (napari, Fiji, QuPath) and an app's tools: th
 A host must skip, and report, a schema whose `protocol` it does not support.
 
 Input `type`: `string integer float boolean choice image labels table file folder`. Output `type`: `image labels table values affine file message points shapes`.
+
+`run_again`: present only as `false` (`@tool(..., run_again=False)`). A host that brings the form back after a successful run (Fiji) does not do so for this tool; a missing key means it does. Hosts whose form stays open ignore it.
 
 ### Inputs
 

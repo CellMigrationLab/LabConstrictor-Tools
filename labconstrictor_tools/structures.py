@@ -84,6 +84,7 @@ class ToolSchema(_ToolRequired, total=False):
     """One tool of a schema: what a host needs to build its form and to read its results."""
 
     description: str
+    run_again: bool
 
 
 class _AppRequired(TypedDict):

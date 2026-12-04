@@ -186,7 +186,7 @@ def channel_mean(
     return {"mean": round(float(image.mean()), 4), "shape": "%d x %d" % image.shape}
 
 
-@tool("Check this installation")
+@tool("Check this installation", run_again=False)  # run once: Fiji does not bring the form back after it
 def check_installation() -> (
     tuple[Annotated[MessageOut, Name("readout")], Annotated[TableOut, Name("details")]]
 ):

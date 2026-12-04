@@ -112,6 +112,25 @@ class IntrospectionTests(unittest.TestCase):
         self.assertEqual(s["a"]["description"], "first one")
         self.assertEqual(s["b"]["description"], "second continues here")
 
+    def test_run_again_false_is_in_the_schema_and_true_is_left_out(self) -> None:
+        @tool("Train", run_again=False)
+        def train(a: int = 1) -> None:
+            pass
+
+        @tool()
+        def again(a: int = 1) -> None:
+            pass
+
+        @tool
+        def bare(a: int = 1) -> None:
+            pass
+
+        self.assertIs(describe_tool(train.__lc_tool__)["run_again"], False)
+        self.assertNotIn("run_again", describe_tool(again.__lc_tool__))
+        self.assertNotIn("run_again", describe_tool(bare.__lc_tool__))
+        with self.assertRaises(TypeError):
+            tool("Bad", run_again="no")
+
     def test_image_table_file_types(self) -> None:
         from pathlib import Path as P
 

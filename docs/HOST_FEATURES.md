@@ -20,6 +20,7 @@ The hosts are the napari plugin (a dock widget), the Fiji plugin (a SciJava dial
 | `PixelSizeOf` | prefilled from the layer's scale and length unit; a scale in pixel units counts as not calibrated (blank, run blocked) | prefilled from the calibration; not calibrated: blank, run blocked | prefilled from the image; not calibrated: blank, run blocked |
 | `ChoicesFrom` | dropdown, updated when its inputs change | dropdown from the values of the previous run; a text field the first time | dropdown, updated when its inputs change |
 | `ClearAfterRun` | yes | yes, in the form that comes back after a run | yes |
+| `@tool(run_again=False)` | nothing to do: the form stays in its dock | the form does not come back after a successful run | nothing to do: the window stays open |
 | `PickChannel` | the colours of an RGB layer, the channels of a TIFF file | a channel number | channel names |
 | `RegionOf` | "use the selection" box: the selected Shapes layer | "Use the selection" box: the ROI Manager selection, else the image's ROI | "use the selection" box: the selected annotations |
 | `ImageOut`, `LabelsOut` | a layer | a window | a preview with "Open in QuPath" |
