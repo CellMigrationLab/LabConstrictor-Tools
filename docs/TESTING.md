@@ -233,7 +233,7 @@ ownership, children after the host went away, which skip on Windows). Anything s
 
 ## Open items: publishing channels
 
-The plugins are released only as GitHub releases ([Publish the plugins and apps](PUBLISHING.md)). None of the routes below is set up or tested yet.
+Every plugin is released as a GitHub release ([Publish the plugins and apps](PUBLISHING.md)). The QuPath catalog is set up; the Fiji and napari routes below are not set up or tested yet.
 
 ### Fiji: an update site
 
@@ -283,36 +283,19 @@ What is missing:
 - Releases are alphas. `pip install napari-labconstrictor` skips pre-releases unless people add `--pre` or name the exact version.
 - App installers install Tools from a pinned GitHub tag ([Operations](https://cellmigrationlab.github.io/LabConstrictor-Site/guides/tools-operations/#pinning-tools-in-app-installers)). Publishing on PyPI does not change that by itself; moving the installers to PyPI would be a separate change in the template.
 
-### QuPath: a catalog for the extension manager
+### QuPath: a catalog for the extension manager (done)
 
-QuPath 0.6 and 0.7 have an extension manager, *Extensions > Manage extensions*. It lists extensions by **catalog**. Only the QuPath team's own catalog is there by default; people add another one by its address under *Manage extension catalogs*. The address is usually a GitHub repository that holds a `catalog.json` file ([QuPath documentation: extensions](https://qupath.readthedocs.io/en/0.7/docs/intro/extensions.html)).
+Set up in December 2026, from `v0.1.0`. The catalog is [qupath-catalog-labconstrictor](https://github.com/CellMigrationLab/qupath-catalog-labconstrictor); people add it once under *Extensions > Manage extensions > Manage extension catalogs*, and QuPath then installs the extension and announces updates ([QuPath guide](https://cellmigrationlab.github.io/LabConstrictor-Site/guides/qupath/)). LabConstrictor-QuPath's release workflow adds each release to `catalog.json` after checking the new catalog with QuPath's own extension manager ([QuPath extension catalogue](https://cellmigrationlab.github.io/LabConstrictor-Site/guides/qupath-reference/#qupath-extension-catalogue)).
 
-**Create the catalog** ([QuPath extension catalog model](https://qupath.github.io/extension-catalog-model/)):
+What we learned that matters for the other channels:
 
-1. Write a `catalog.json` that names the extension and its releases. The QuPath team provides a Python package and a QuPath script that write and check the file. A release entry looks like this:
-
-    ```json
-    {
-      "name": "v0.1.0-alpha.7",
-      "main_url": "https://github.com/CellMigrationLab/LabConstrictor-QuPath/releases/download/v0.1.0-alpha.7/labconstrictor-qupath-v0.1.0-alpha.7.jar",
-      "version_range": {"min": "v0.7.0"}
-    }
-    ```
-
-2. Put `catalog.json` in a public GitHub repository.
-3. Add one release entry for each new release of the extension.
-
-**What users do then:** open *Extensions > Manage extensions*, click *Manage extension catalogs*, paste the address of the catalog repository and click *Add*. LabConstrictor then appears in the list: the **+** button installs it and the cog button updates it. QuPath recommends a restart after each change.
-
-**To decide or check first:**
-
-- Which repository holds `catalog.json`: the extension's own repository or a small separate one.
-- People who installed the jar by hand should remove it before installing from the catalog. The QuPath documentation advises against having both.
-- We have not tested the extension through the extension manager.
+- **Version names.** QuPath 0.7 understands only `vMAJOR.MINOR.PATCH` and `vMAJOR.MINOR.PATCH-rcN`. It reads `v0.1.0-alpha.7` as `v0.1.0`, so it cannot tell alpha releases apart, offers no update between them and forgets that one is installed. Check how the Fiji Updater and `pip` treat our tag names before publishing there.
+- **No prerelease channel.** QuPath offers the highest compatible version to everyone, so GitHub prereleases are kept out of the catalog.
+- **Hand-installed copies.** People who installed the jar by hand must delete it, or QuPath may keep loading the old version.
 
 ### Recommended order
 
 1. Publish `labconstrictor-tools` on PyPI, then `napari-labconstrictor` with the classifier.
 2. Request the Fiji update site, upload the jar, and ask for it to be listed.
-3. Add a `catalog.json` for QuPath and document its address in the QuPath guide.
-4. Update the install steps in the three plugin guides, each kept in the plugin's own `docs/user-guide.md`.
+3. ~~Add a `catalog.json` for QuPath and document its address in the QuPath guide.~~ Done (`v0.1.0`).
+4. Update the install steps in the napari and Fiji guides, each kept in the plugin's own `docs/user-guide.md` (the QuPath guide is done).
