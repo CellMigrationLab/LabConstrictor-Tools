@@ -78,9 +78,22 @@ The version is written once, in `labconstrictor_tools/_version.py` (`__version__
   2. A pull request sets `_version.py` to the new number and moves the "unreleased" notes of the regression ledger; merge it.
   3. On GitHub, create the release with the new tag name, targeting the merge commit on `main`. GitHub creates the tag. Tick "pre-release" for `-rc.N` and `-alpha.N`. The release notes go in the GitHub release.
   4. In a clean environment, check `pip install https://github.com/CellMigrationLab/LabConstrictor-Tools/archive/refs/tags/<tag>.zip` and `labconstrictor-tools --help`.
+  5. Check that the workflow `publish-pypi` uploaded the version to PyPI (below).
 
   Commits on `main` after the tag keep reporting the tag's version until the next bump.
 * **Fixed-name archive.** When a release is published, the workflow `release-archive` (`.github/workflows/release_archive.yml`) archives the tag, installs it in a clean environment, checks that its version matches the tag, and attaches it to the release as `labconstrictor-tools.zip`. `pip install https://github.com/CellMigrationLab/LabConstrictor-Tools/releases/latest/download/labconstrictor-tools.zip` installs the newest release that is not a pre-release; a pre-release has the file at `.../releases/download/<tag>/labconstrictor-tools.zip`. The file is only added, never replaced. For an older release the maintainer can run the workflow from Actions with the tag.
+* **PyPI.** When a release is published, the workflow `publish-pypi` (`.github/workflows/publish_pypi.yml`) uploads it to [PyPI](https://pypi.org/project/labconstrictor-tools/). First it waits for a passing `ci` run of the tagged commit (push to `main`, nightly or manual; a pull request run does not count), builds the sdist and the wheel from the tag, runs `twine check`, and installs each file in a clean environment to check that it reports the tag's version and that `labconstrictor-tools --help` runs. Then it uploads exactly those files with PyPI's trusted publishing (a short-lived token, nothing stored in the repository), from the GitHub environment `pypi`. A version already on PyPI is not uploaded again, so the workflow is safe to re-run. PyPI never accepts the same version twice: a broken upload is fixed with the next number, as a broken tag is.
+  * Every release is uploaded, pre-releases included. PyPI reads a pre-release from the version number (`0.3.0a6`), so `pip install labconstrictor-tools` installs one only when asked (`--pre`, an exact version, or a requirement that names a pre-release, such as the napari plugin's `labconstrictor-tools>=0.3.0a1`) or while no final version exists.
+  * From Actions, the maintainer can run the workflow for an existing release, with the target `check` (build and check, upload nothing), `testpypi` (upload to [TestPyPI](https://test.pypi.org/)) or `pypi` (for a release published before the workflow existed).
+  * The napari plugin depends on this package, so its own `publish-pypi` stops until the version it needs is on PyPI.
+  * App installers keep installing Tools from the pinned tag ([Pinning Tools in app installers](#pinning-tools-in-app-installers)); PyPI does not change that.
+  * **One-time setup**, with the maintainer's own PyPI account:
+    1. On pypi.org, open **Your account > Publishing** and add a pending publisher for GitHub: PyPI project name `labconstrictor-tools`, owner `CellMigrationLab`, repository `LabConstrictor-Tools`, workflow name `publish_pypi.yml`, environment name `pypi`. The first upload creates the project.
+    2. For test uploads, do the same on test.pypi.org with environment name `testpypi`.
+    3. In the repository's **Settings > Environments**, create `pypi` and `testpypi`. A required reviewer on `pypi` makes each upload wait for a maintainer's approval.
+    4. Once the project exists, add a second maintainer as owner on PyPI, so the project does not depend on one account.
+
+  Renaming the workflow file or an environment needs the same change in the publisher on PyPI.
 * **Never move or recreate a tag.** Installers pin tags, so a moved tag would change what a pinned installer installs. A broken release is fixed with the next number.
 * **The CI `compat` job** installs the newest tag and reads schemas across versions ([TESTING.md](TESTING.md)).
 

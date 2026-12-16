@@ -270,17 +270,18 @@ What the plugin has already:
 - The entry point that tells napari where the manifest is (`[project.entry-points."napari.manifest"]` in `pyproject.toml`).
 - A version in `pyproject.toml` that a workflow compares with every pushed tag.
 
+Done (December 2026): the classifier `Framework :: napari`, the license, the issue tracker and the user guide in both `pyproject.toml` files, and a `publish-pypi` workflow in each repository that uploads every published release with PyPI's trusted publishing ([docs.pypi.org/trusted-publishers](https://docs.pypi.org/trusted-publishers/)) after its checks ([Releases and tags](OPERATIONS.md#releases-and-tags)). The plugin's workflow also validates its napari manifest and checks that pip can install its dependencies from PyPI.
+
 What is missing:
 
-1. **`labconstrictor-tools` on PyPI.** The plugin depends on `labconstrictor-tools>=0.3.0a1`. `pip` cannot resolve that from PyPI today, so Tools has to be published first.
-2. **The classifier.** Add `classifiers = ["Framework :: napari", ...]` to the plugin's `pyproject.toml`. Without it the plugin is not shown in napari's installer or on the hub.
-3. **A publish step.** Build the sdist and wheel and upload them when a release is published. PyPI's trusted publishing lets a GitHub Actions workflow upload without a stored token ([docs.pypi.org/trusted-publishers](https://docs.pypi.org/trusted-publishers/)).
-4. **More project links.** `pyproject.toml` has only the repository link. Add the issue tracker and the user guide, so the PyPI page and the hub can show them.
+1. **The PyPI projects.** The maintainer registers the pending publishers on PyPI (the one-time setup in [Releases and tags](OPERATIONS.md#releases-and-tags), and "Releasing" in the plugin's reference).
+2. **The first uploads.** `labconstrictor-tools` first: the plugin depends on `labconstrictor-tools>=0.3.0a1`, and its workflow stops until pip can find that on PyPI. For releases already published, run each workflow from Actions with the target `pypi`.
+3. **The napari guide.** Once both are on PyPI, its install command becomes `pip install napari-labconstrictor` (with napari), and updating becomes napari's plugin manager or `pip install -U`.
 
 **To decide or check first:**
 
-- Check that both names are still free on PyPI, and register them before announcing.
-- Releases are alphas. `pip install napari-labconstrictor` skips pre-releases unless people add `--pre` or name the exact version.
+- Both names were free on PyPI on 2026-12-16; the first upload registers them.
+- Releases are alphas. pip installs a pre-release by name only while no final version exists, and napari's plugin manager and the napari hub list final versions only: the plugin appears there from its first final release.
 - App installers install Tools from a pinned GitHub tag ([Operations](https://cellmigrationlab.github.io/LabConstrictor-Site/guides/tools-operations/#pinning-tools-in-app-installers)). Publishing on PyPI does not change that by itself; moving the installers to PyPI would be a separate change in the template.
 
 ### QuPath: a catalog for the extension manager (done)
@@ -295,7 +296,7 @@ What we learned that matters for the other channels:
 
 ### Recommended order
 
-1. Publish `labconstrictor-tools` on PyPI, then `napari-labconstrictor` with the classifier.
+1. Publish `labconstrictor-tools` on PyPI, then `napari-labconstrictor` (the workflows are ready; the PyPI setup and the first uploads are left).
 2. Request the Fiji update site, upload the jar, and ask for it to be listed.
 3. ~~Add a `catalog.json` for QuPath and document its address in the QuPath guide.~~ Done (`v0.1.0`).
 4. Update the install steps in the napari and Fiji guides, each kept in the plugin's own `docs/user-guide.md` (the QuPath guide is done).
