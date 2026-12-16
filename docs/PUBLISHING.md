@@ -10,10 +10,10 @@ If you only want to install something, use [Install an app](https://cellmigratio
 |---|---|
 | Fiji plugin | The jar from the GitHub release, installed by hand ([Fiji guide](https://cellmigrationlab.github.io/LabConstrictor-Site/guides/fiji/)) |
 | napari plugin | `pip install` from the GitHub tag ([napari guide](https://cellmigrationlab.github.io/LabConstrictor-Site/guides/napari/)) |
-| QuPath extension | The jar from the GitHub release, installed by hand ([QuPath guide](https://cellmigrationlab.github.io/LabConstrictor-Site/guides/qupath/)) |
+| QuPath extension | QuPath's extension manager, from the LabConstrictor catalog; QuPath announces updates ([QuPath guide](https://cellmigrationlab.github.io/LabConstrictor-Site/guides/qupath/)) |
 | Apps | The installer from the app's GitHub release, found through its page in the LabConstrictor App Centre |
 
-Every release is a GitHub release made by a maintainer. None of the plugins is in a Fiji update site, on PyPI or in a QuPath extension catalog yet.
+Every release is a GitHub release made by a maintainer. The QuPath extension is also in a QuPath extension catalog; the Fiji and napari plugins are not yet in a Fiji update site or on PyPI.
 
 ## Fiji
 
@@ -27,7 +27,9 @@ Neither `napari-labconstrictor` nor `labconstrictor-tools` is on PyPI.
 
 ## QuPath
 
-Each release of [LabConstrictor-QuPath](https://github.com/CellMigrationLab/LabConstrictor-QuPath/releases) carries `labconstrictor-qupath-<tag>.jar`, a single-file script and `SHA256SUMS`. People install the jar by hand, as the [QuPath guide](https://cellmigrationlab.github.io/LabConstrictor-Site/guides/qupath/) says.
+Each release of [LabConstrictor-QuPath](https://github.com/CellMigrationLab/LabConstrictor-QuPath/releases) carries `labconstrictor-qupath-<tag>.jar`, a single-file script and `SHA256SUMS`.
+
+People install and update the extension with QuPath's **Extensions > Manage extensions**, from the catalog [qupath-catalog-labconstrictor](https://github.com/CellMigrationLab/qupath-catalog-labconstrictor), as the [QuPath guide](https://cellmigrationlab.github.io/LabConstrictor-Site/guides/qupath/) says. The release workflow adds each release to the catalog's `catalog.json` after the jar is built, smoke-tested and attached, and keeps every earlier release. It adds only releases that are not marked as prereleases and whose tag QuPath can handle: `vMAJOR.MINOR.PATCH` or `vMAJOR.MINOR.PATCH-rcN` (QuPath 0.7 reads `v0.1.0-alpha.7` as `v0.1.0`). The rules and the setup are in [QuPath extension catalogue](https://cellmigrationlab.github.io/LabConstrictor-Site/guides/qupath-reference/#qupath-extension-catalogue) of the QuPath reference.
 
 ## Apps
 

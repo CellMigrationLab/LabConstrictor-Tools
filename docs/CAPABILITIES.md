@@ -102,7 +102,7 @@ If something does not work for you, please [tell us what you find](https://githu
 - Time-lapse, 3D data and tracks as such: hosts do not yet tell a tool which axis is time or depth, and no host shows tracks.
 - Figures as a result type.
 - Running one tool over many images from a host (use the command line).
-- A Fiji update site, a napari plugin on PyPI and a QuPath catalog. See [Publish the plugins and apps](https://cellmigrationlab.github.io/LabConstrictor-Site/guides/publishing/).
+- A Fiji update site and a napari plugin on PyPI (the QuPath extension already installs and updates from QuPath's extension manager). See [Publish the plugins and apps](https://cellmigrationlab.github.io/LabConstrictor-Site/guides/publishing/).
 
 ## More detail
 
