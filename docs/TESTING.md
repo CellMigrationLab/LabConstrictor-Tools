@@ -272,16 +272,14 @@ What the plugin has already:
 
 Done (December 2026): the classifier `Framework :: napari`, the license, the issue tracker and the user guide in both `pyproject.toml` files, and a `publish-pypi` workflow in each repository that uploads every published release with PyPI's trusted publishing ([docs.pypi.org/trusted-publishers](https://docs.pypi.org/trusted-publishers/)) after its checks ([Releases and tags](OPERATIONS.md#releases-and-tags)). The plugin's workflow also validates its napari manifest and checks that pip can install its dependencies from PyPI.
 
+Also done (December 2026): the PyPI projects, with `labconstrictor-tools` 0.3.0a6 and `napari-labconstrictor` 0.1.0a5 as the first uploads, and the napari guide's install command, `pip install "napari[pyqt6]" napari-labconstrictor`. A clean environment with that command gets napari, the plugin and Tools, and napari finds the plugin's widget.
+
 What is missing:
 
-1. **The PyPI projects.** The maintainer registers the pending publishers on PyPI (the one-time setup in [Releases and tags](OPERATIONS.md#releases-and-tags), and "Releasing" in the plugin's reference).
-2. **The first uploads.** `labconstrictor-tools` first: the plugin depends on `labconstrictor-tools>=0.3.0a1`, and its workflow stops until pip can find that on PyPI. For releases already published, run each workflow from Actions with the target `pypi`.
-3. **The napari guide.** Once both are on PyPI, its install command becomes `pip install napari-labconstrictor` (with napari), and updating becomes napari's plugin manager or `pip install -U`.
+- **The plugin manager's list and the napari hub.** Releases are alphas. pip installs a pre-release by name only while no final version exists, and napari's plugin manager and the napari hub list final versions only: the plugin appears there from its first final release.
 
-**To decide or check first:**
+**To decide:**
 
-- Both names were free on PyPI on 2026-12-16; the first upload registers them.
-- Releases are alphas. pip installs a pre-release by name only while no final version exists, and napari's plugin manager and the napari hub list final versions only: the plugin appears there from its first final release.
 - App installers install Tools from a pinned GitHub tag ([Operations](https://cellmigrationlab.github.io/LabConstrictor-Site/guides/tools-operations/#pinning-tools-in-app-installers)). Publishing on PyPI does not change that by itself; moving the installers to PyPI would be a separate change in the template.
 
 ### QuPath: a catalog for the extension manager (done)
@@ -290,13 +288,13 @@ Set up in December 2026, from `v0.1.0`. The catalog is [qupath-catalog-labconstr
 
 What we learned that matters for the other channels:
 
-- **Version names.** QuPath 0.7 understands only `vMAJOR.MINOR.PATCH` and `vMAJOR.MINOR.PATCH-rcN`. It reads `v0.1.0-alpha.7` as `v0.1.0`, so it cannot tell alpha releases apart, offers no update between them and forgets that one is installed. Check how the Fiji Updater and `pip` treat our tag names before publishing there.
+- **Version names.** QuPath 0.7 understands only `vMAJOR.MINOR.PATCH` and `vMAJOR.MINOR.PATCH-rcN`. It reads `v0.1.0-alpha.7` as `v0.1.0`, so it cannot tell alpha releases apart, offers no update between them and forgets that one is installed. Check how the Fiji Updater treats our tag names before publishing there. pip has no such problem: it reads the package version (`0.3.0a6`), not the tag.
 - **No prerelease channel.** QuPath offers the highest compatible version to everyone, so GitHub prereleases are kept out of the catalog.
 - **Hand-installed copies.** People who installed the jar by hand must delete it, or QuPath may keep loading the old version.
 
 ### Recommended order
 
-1. Publish `labconstrictor-tools` on PyPI, then `napari-labconstrictor` (the workflows are ready; the PyPI setup and the first uploads are left).
+1. ~~Publish `labconstrictor-tools` on PyPI, then `napari-labconstrictor`.~~ Done (December 2026).
 2. Request the Fiji update site, upload the jar, and ask for it to be listed.
 3. ~~Add a `catalog.json` for QuPath and document its address in the QuPath guide.~~ Done (`v0.1.0`).
-4. Update the install steps in the napari and Fiji guides, each kept in the plugin's own `docs/user-guide.md` (the QuPath guide is done).
+4. Update the install steps in the Fiji guide, kept in LabConstrictor-Fiji's `docs/user-guide.md` (the QuPath and napari guides are done).

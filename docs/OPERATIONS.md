@@ -90,8 +90,10 @@ The version is written once, in `labconstrictor_tools/_version.py` (`__version__
   * **One-time setup**, with the maintainer's own PyPI account:
     1. On pypi.org, open **Your account > Publishing** and add a pending publisher for GitHub: PyPI project name `labconstrictor-tools`, owner `CellMigrationLab`, repository `LabConstrictor-Tools`, workflow name `publish_pypi.yml`, environment name `pypi`. The first upload creates the project.
     2. For test uploads, do the same on test.pypi.org with environment name `testpypi`.
-    3. In the repository's **Settings > Environments**, create `pypi` and `testpypi`. A required reviewer on `pypi` makes each upload wait for a maintainer's approval.
+    3. In the repository's **Settings > Environments**, create `pypi` and `testpypi`. Under **Deployment branches and tags**, choose **Selected branches and tags** and add the tag rule `v*` (a release runs on its tag) and the branch rule `main` (a manual run). A required reviewer on `pypi` makes each upload wait for a maintainer's approval; leave **Prevent self-review** off while there is only one reviewer, or nobody can approve their own release.
     4. Once the project exists, add a second maintainer as owner on PyPI, so the project does not depend on one account.
+
+    Done in December 2026: the publishers on pypi.org and test.pypi.org and the environments; the first upload was `0.3.0a6`.
 
   Renaming the workflow file or an environment needs the same change in the publisher on PyPI.
 * **Never move or recreate a tag.** Installers pin tags, so a moved tag would change what a pinned installer installs. A broken release is fixed with the next number.
