@@ -14,7 +14,7 @@ An app without a `<package>_lc_tools` module is not affected: the steps below do
 
 After the app's own packages are installed:
 
-1. **Installs Tools**, if the app's Python finds `<package>_lc_tools` (`importlib.util.find_spec`). This happens before the app's import check, because the app's package may import `labconstrictor_tools`. The command is `pip install "${LC_TOOLS_SPEC:-https://github.com/CellMigrationLab/LabConstrictor-Tools/archive/refs/tags/${LC_TOOLS_PIN}.zip}"`: the source archive of the pinned tag, which needs internet access at that moment but no `git`. `LC_TOOLS_SPEC` overrides it with a wheel, a git URL or a mirror ([Pinning Tools in app installers](OPERATIONS.md#pinning-tools-in-app-installers)).
+1. **Installs Tools**, if the app's Python finds `<package>_lc_tools` (`importlib.util.find_spec`). This happens before the app's import check, because the app's package may import `labconstrictor_tools`. The command is `pip install "${LC_TOOLS_SPEC:-labconstrictor-tools==${LC_TOOLS_PIN}}"`: the pinned release from PyPI, which needs internet access (or a PyPI mirror in pip's configuration) at that moment. Before LabConstrictor template 0.1.48 it was the source archive of the pinned tag. `LC_TOOLS_SPEC` overrides it with a wheel, a git URL or a mirror ([Pinning Tools in app installers](OPERATIONS.md#pinning-tools-in-app-installers)).
 2. **Reads the app version** from the top-level `version:` line of the bundled `construct.yaml` (quotes removed; `0` if missing).
 3. **Registers the tools:**
 

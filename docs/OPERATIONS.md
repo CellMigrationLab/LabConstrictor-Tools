@@ -86,7 +86,7 @@ The version is written once, in `labconstrictor_tools/_version.py` (`__version__
   * Every release is uploaded, pre-releases included. PyPI reads a pre-release from the version number (`0.3.0a6`), so `pip install labconstrictor-tools` installs one only when asked (`--pre`, an exact version, or a requirement that names a pre-release, such as the napari plugin's `labconstrictor-tools>=0.3.0a1`) or while no final version exists.
   * From Actions, the maintainer can run the workflow for an existing release, with the target `check` (build and check, upload nothing), `testpypi` (upload to [TestPyPI](https://test.pypi.org/)) or `pypi` (for a release published before the workflow existed).
   * The napari plugin depends on this package, so its own `publish-pypi` stops until the version it needs is on PyPI.
-  * App installers keep installing Tools from the pinned tag ([Pinning Tools in app installers](#pinning-tools-in-app-installers)); PyPI does not change that.
+  * App installers install the pinned version from PyPI, from LabConstrictor template 0.1.48 on ([Pinning Tools in app installers](#pinning-tools-in-app-installers)), so a pin can move to a release only once this workflow has uploaded it.
   * **One-time setup**, with the maintainer's own PyPI account:
     1. On pypi.org, open **Your account > Publishing** and add a pending publisher for GitHub: PyPI project name `labconstrictor-tools`, owner `CellMigrationLab`, repository `LabConstrictor-Tools`, workflow name `publish_pypi.yml`, environment name `pypi`. The first upload creates the project.
     2. For test uploads, do the same on test.pypi.org with environment name `testpypi`.
@@ -103,8 +103,9 @@ The version is written once, in `labconstrictor_tools/_version.py` (`__version__
 
 An app installer installs a **tagged** Tools, never `main`: `main` moves, so two installs of the same app a week apart would run different workers, and a breaking change would reach installed apps without a release.
 
-* The installer installs `LC_TOOLS_SPEC` with one `pip install` ([LABCONSTRICTOR_INTEGRATION.md](LABCONSTRICTOR_INTEGRATION.md)). Its default is `https://github.com/CellMigrationLab/LabConstrictor-Tools/archive/refs/tags/<tag>.zip`, built from the pinned tag. Never `refs/heads/main.zip`, a branch or a commit that is not a tag.
+* The installer installs `LC_TOOLS_SPEC` with one `pip install` ([LABCONSTRICTOR_INTEGRATION.md](LABCONSTRICTOR_INTEGRATION.md)). Its default is `labconstrictor-tools==<tag>` from PyPI, built from the pinned tag: pip reads the tag `v0.3.0-alpha.6` as the version `0.3.0a6`. Never a branch or a commit that is not a tag.
+* Before template 0.1.48 the default was the tag's source archive, `https://github.com/CellMigrationLab/LabConstrictor-Tools/archive/refs/tags/<tag>.zip`. The template sync moves an app to PyPI when its pin is `v0.3.0-alpha.6` or later, the releases that are on PyPI; an app with an older pin keeps the archive.
 * `LC_TOOLS_SPEC` stays the override: a local wheel for tests, a mirror, a branch for a developer.
 * The pin is the line `LC_TOOLS_PIN` of the template's `app/bash_bat_scripts/post_install.sh` and `post_install.bat`; the [template's files](https://github.com/CellMigrationLab/LabConstrictor/tree/main/app/bash_bat_scripts) show the current tag. Apps get it by the template sync, and users get it with the app's next release.
 * A pin may name a pre-release tag (`-rc.N`, `-alpha.N`) while no final release exists; it is replaced by the final release when there is one.
-* A pin change is a one-line pull request to the template, merged only after the maintainer has created the tag. An installer that pins a missing tag fails at `pip install`; the installer reports it and finishes the rest of the install.
+* A pin change is a one-line pull request to the template, merged only after the maintainer has created the tag and `publish-pypi` has uploaded its version to PyPI. An installer that pins a version PyPI does not have fails at `pip install`; the installer reports it and finishes the rest of the install.
