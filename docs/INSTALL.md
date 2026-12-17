@@ -26,7 +26,13 @@ On Windows:
 
 ## Install labconstrictor-tools by hand
 
-For development, or to add Tools to an environment yourself. The package is not on PyPI: install the source archive of a release tag, never `main` ([Releases and tags](OPERATIONS.md#releases-and-tags)). Take the newest tag from the [Releases page](https://github.com/CellMigrationLab/LabConstrictor-Tools/releases):
+For development, or to add Tools to an environment yourself. The package is on [PyPI](https://pypi.org/project/labconstrictor-tools/):
+
+    python -m pip install labconstrictor-tools
+
+Every release is on PyPI, pre-releases included ([Releases and tags](OPERATIONS.md#releases-and-tags)). While there is no final version, this installs the newest pre-release. Once there is one, pip takes the newest final version, and a pre-release needs `--pre` or its exact version. To install a given release, name its version, for example `python -m pip install "labconstrictor-tools==0.3.0a6"` for the tag `v0.3.0-alpha.6`. To update, add `-U`.
+
+Without access to PyPI, install the source archive of a release tag instead, never `main`. Take the tag from the [Releases page](https://github.com/CellMigrationLab/LabConstrictor-Tools/releases):
 
     python -m pip install https://github.com/CellMigrationLab/LabConstrictor-Tools/archive/refs/tags/<tag>.zip
 

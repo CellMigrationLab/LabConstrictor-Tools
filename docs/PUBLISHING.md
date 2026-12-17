@@ -9,11 +9,11 @@ If you only want to install something, use [Install an app](https://cellmigratio
 | What | How people install it today |
 |---|---|
 | Fiji plugin | The jar from the GitHub release, installed by hand ([Fiji guide](https://cellmigrationlab.github.io/LabConstrictor-Site/guides/fiji/)) |
-| napari plugin | `pip install` from the GitHub tag ([napari guide](https://cellmigrationlab.github.io/LabConstrictor-Site/guides/napari/)) |
+| napari plugin | `pip install napari-labconstrictor` from PyPI, or by name in napari's plugin manager ([napari guide](https://cellmigrationlab.github.io/LabConstrictor-Site/guides/napari/)) |
 | QuPath extension | QuPath's extension manager, from the LabConstrictor catalog; QuPath announces updates ([QuPath guide](https://cellmigrationlab.github.io/LabConstrictor-Site/guides/qupath/)) |
 | Apps | The installer from the app's GitHub release, found through its page in the LabConstrictor App Centre |
 
-Every release is a GitHub release made by a maintainer. The QuPath extension is also in a QuPath extension catalog; the Fiji and napari plugins are not yet in a Fiji update site or on PyPI.
+Every release is a GitHub release made by a maintainer. The QuPath extension is also in a QuPath extension catalog, and the napari plugin and Tools are also on PyPI; the Fiji plugin is not yet in a Fiji update site.
 
 ## Fiji
 
@@ -21,9 +21,11 @@ Each release of [LabConstrictor-Fiji](https://github.com/CellMigrationLab/LabCon
 
 ## napari
 
-The plugin is a Python package, `napari-labconstrictor`, in the repository [LabConstrictor-napari](https://github.com/CellMigrationLab/LabConstrictor-napari). It is installed with `pip` from the source archive of a GitHub tag, together with Tools; the command is in the [napari guide](https://cellmigrationlab.github.io/LabConstrictor-Site/guides/napari/).
+The plugin is a Python package, `napari-labconstrictor`, in the repository [LabConstrictor-napari](https://github.com/CellMigrationLab/LabConstrictor-napari). It is on [PyPI](https://pypi.org/project/napari-labconstrictor/), and pip installs Tools ([labconstrictor-tools on PyPI](https://pypi.org/project/labconstrictor-tools/)) with it; the command is in the [napari guide](https://cellmigrationlab.github.io/LabConstrictor-Site/guides/napari/).
 
-Neither `napari-labconstrictor` nor `labconstrictor-tools` is on PyPI yet. Both repositories have a `publish-pypi` workflow that uploads each published release to PyPI after its checks, once the PyPI projects are set up: [Releases and tags](https://cellmigrationlab.github.io/LabConstrictor-Site/guides/tools-operations/#releases-and-tags) for Tools, "Releasing" in the [napari plugin reference](https://github.com/CellMigrationLab/LabConstrictor-napari/blob/main/docs/REFERENCE.md#releasing) for the plugin. Tools goes first, because the plugin depends on it.
+Each published release of either repository is uploaded to PyPI by its `publish-pypi` workflow, after its checks: [Releases and tags](https://cellmigrationlab.github.io/LabConstrictor-Site/guides/tools-operations/#releases-and-tags) for Tools, "Releasing" in the [napari plugin reference](https://github.com/CellMigrationLab/LabConstrictor-napari/blob/main/docs/REFERENCE.md#releasing) for the plugin. Release Tools first when the plugin needs a newer Tools: the plugin's workflow stops until pip can find that version on PyPI.
+
+The releases so far are alphas. napari's plugin manager and the napari hub list only final versions, so the plugin appears in them from its first final release, `v0.1.0`; until then, people type its name in the plugin manager or use `pip`.
 
 ## QuPath
 

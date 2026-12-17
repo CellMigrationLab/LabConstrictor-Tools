@@ -64,7 +64,7 @@ Found a problem? [Open an issue](https://github.com/CellMigrationLab/LabConstric
 
 ## Install the package on its own
 
-Only needed for development, or to add Tools to an environment by hand. Nothing is on PyPI yet: install the source archive of a release tag, as [Install LabConstrictor Tools](https://cellmigrationlab.github.io/LabConstrictor-Tools/INSTALL/#install-labconstrictor-tools-by-hand) says.
+Only needed for development, or to add Tools to an environment by hand. The package is on [PyPI](https://pypi.org/project/labconstrictor-tools/) as `labconstrictor-tools`; how to install it, or a given release, is in [Install LabConstrictor Tools](https://cellmigrationlab.github.io/LabConstrictor-Tools/INSTALL/#install-labconstrictor-tools-by-hand).
 
 ## Development
 
