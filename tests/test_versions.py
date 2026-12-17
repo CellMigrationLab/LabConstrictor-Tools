@@ -47,6 +47,7 @@ class VersionHasOneSource(unittest.TestCase):
         section = text.split("### Pinning Tools in app installers", 1)[1].split("\n## ", 1)[0]
         for needle in (
             "LC_TOOLS_SPEC",
+            "labconstrictor-tools==",
             "refs/tags/",
             "refs/heads/main.zip",
             "post_install.sh",

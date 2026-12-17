@@ -103,7 +103,7 @@ The version is written once, in `labconstrictor_tools/_version.py` (`__version__
 
 An app installer installs a **tagged** Tools, never `main`: `main` moves, so two installs of the same app a week apart would run different workers, and a breaking change would reach installed apps without a release.
 
-* The installer installs `LC_TOOLS_SPEC` with one `pip install` ([LABCONSTRICTOR_INTEGRATION.md](LABCONSTRICTOR_INTEGRATION.md)). Its default is `labconstrictor-tools==<tag>` from PyPI, built from the pinned tag: pip reads the tag `v0.3.0-alpha.6` as the version `0.3.0a6`. Never a branch or a commit that is not a tag.
+* The installer installs `LC_TOOLS_SPEC` with one `pip install` ([LABCONSTRICTOR_INTEGRATION.md](LABCONSTRICTOR_INTEGRATION.md)). Its default is `labconstrictor-tools==<tag>` from PyPI, built from the pinned tag: pip reads the tag `v0.3.0-alpha.6` as the version `0.3.0a6`. Never `labconstrictor-tools` without a version, a branch (`refs/heads/main.zip`) or a commit that is not a tag.
 * Before template 0.1.48 the default was the tag's source archive, `https://github.com/CellMigrationLab/LabConstrictor-Tools/archive/refs/tags/<tag>.zip`. The template sync moves an app to PyPI when its pin is `v0.3.0-alpha.6` or later, the releases that are on PyPI; an app with an older pin keeps the archive.
 * `LC_TOOLS_SPEC` stays the override: a local wheel for tests, a mirror, a branch for a developer.
 * The pin is the line `LC_TOOLS_PIN` of the template's `app/bash_bat_scripts/post_install.sh` and `post_install.bat`; the [template's files](https://github.com/CellMigrationLab/LabConstrictor/tree/main/app/bash_bat_scripts) show the current tag. Apps get it by the template sync, and users get it with the app's next release.
