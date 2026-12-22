@@ -233,32 +233,19 @@ ownership, children after the host went away, which skip on Windows). Anything s
 
 ## Open items: publishing channels
 
-Every plugin is released as a GitHub release ([Publish the plugins and apps](PUBLISHING.md)). The QuPath catalog is set up; the Fiji and napari routes below are not set up or tested yet.
+Every plugin is released as a GitHub release ([Publish the plugins and apps](PUBLISHING.md)). The Fiji update site, the QuPath catalog and the PyPI packages are set up; what is still open is listed below.
 
-### Fiji: an update site
+### Fiji: an update site (done)
 
-With an update site, people tick one box in Fiji and get updates automatically. The steps below follow the ImageJ documentation.
+Set up in December 2026, with `v0.1.0-alpha.11` as the first upload. The site is <https://sites.imagej.net/LabConstrictor/>; people add it once under *Help > Update... > Manage Update Sites*, and Fiji's Updater then installs the plugin and its new versions ([Fiji guide](https://cellmigrationlab.github.io/LabConstrictor-Site/guides/fiji/)). LabConstrictor-Fiji's `update-site` workflow uploads the jar of each release and reads the site back ([The Fiji update site](https://cellmigrationlab.github.io/LabConstrictor-Site/guides/fiji-reference/#the-fiji-update-site)).
 
-**Create the site** ([imagej.net/update-sites/setup](https://imagej.net/update-sites/setup)):
+What we tested, with Fiji's own Updater:
 
-1. Ask for an update site and an upload account in the [request thread on the Image.sc forum](https://forum.image.sc/t/requests-for-creating-imagej-update-sites/40051/). A group can ask for a shared site and name the people who may upload.
-2. In a clean Fiji, put the release jar into `plugins/`.
-3. Open *Help > Update...*, click *Manage Update Sites*, then *Add Unlisted Site*. Enter the address of the new site in the URL column and `webdav:<your upload name>` in the Host column.
-4. Back in the Updater, click *Advanced Mode* and choose *View local-only files*.
-5. Select the jar, choose *Upload to <site name>*, then click *Apply Changes (upload)*.
+- **File names.** The Updater does not see the version in `labconstrictor-fiji-v0.1.0-alpha.11.jar`: it treats each release as another plugin and keeps the old jar. Without the `v` it updates correctly, also between alphas, so the site gets the jar under that name.
+- **Hand-installed copies.** A jar with the `v` in its name stays next to the new one, and a `labconstrictor-fiji.jar` counts as locally modified and is not updated. People who installed the plugin by hand must delete that jar first.
+- **A clean Fiji** installs the plugin from the live site.
 
-For each later release, replace the jar in that Fiji, choose *View locally modified files only*, and upload again.
-
-**Get it listed** ([imagej.net/list-of-update-sites](https://imagej.net/list-of-update-sites/)): open a pull request on [imagej/list-of-update-sites](https://github.com/imagej/list-of-update-sites) that adds the site to `sites.yml`, in alphabetical order. Until then, people can still add the site by its address.
-
-**What users do then** ([imagej.net/update-sites/following](https://imagej.net/update-sites/following)): open *Help > Update...*, click *Manage Update Sites*, tick the LabConstrictor site (or *Add Unlisted Site* with its address), close the dialog, click *Apply Changes* and restart Fiji.
-
-**To decide or check first:**
-
-- The jar is the only file to upload. It needs nothing beyond what Fiji already ships.
-- The release jar has the tag in its name. Check with one test upload that the Updater treats a new jar as an update of the old one, and not as a second plugin. We have not tested this.
-- Upload the jar or the script, never both: with both, the menu shows the tool twice.
-- An update site has no "alpha" channel. Everyone who ticks the box gets every upload.
+What is missing: the site is not yet in Fiji's own list of update sites, so people add it by its address. A site is listed through a pull request on [imagej/list-of-update-sites](https://github.com/imagej/list-of-update-sites).
 
 ### napari: PyPI and the napari hub
 
@@ -288,13 +275,13 @@ Set up in December 2026, from `v0.1.0`. The catalog is [qupath-catalog-labconstr
 
 What we learned that matters for the other channels:
 
-- **Version names.** QuPath 0.7 understands only `vMAJOR.MINOR.PATCH` and `vMAJOR.MINOR.PATCH-rcN`. It reads `v0.1.0-alpha.7` as `v0.1.0`, so it cannot tell alpha releases apart, offers no update between them and forgets that one is installed. Check how the Fiji Updater treats our tag names before publishing there. pip has no such problem: it reads the package version (`0.3.0a6`), not the tag.
+- **Version names.** QuPath 0.7 understands only `vMAJOR.MINOR.PATCH` and `vMAJOR.MINOR.PATCH-rcN`. It reads `v0.1.0-alpha.7` as `v0.1.0`, so it cannot tell alpha releases apart, offers no update between them and forgets that one is installed. The Fiji Updater has its own rule (above). pip has no such problem: it reads the package version (`0.3.0a6`), not the tag.
 - **No prerelease channel.** QuPath offers the highest compatible version to everyone, so GitHub prereleases are kept out of the catalog.
 - **Hand-installed copies.** People who installed the jar by hand must delete it, or QuPath may keep loading the old version.
 
 ### Recommended order
 
 1. ~~Publish `labconstrictor-tools` on PyPI, then `napari-labconstrictor`.~~ Done (December 2026).
-2. Request the Fiji update site, upload the jar, and ask for it to be listed.
+2. ~~Request the Fiji update site and upload the jar.~~ Done (`v0.1.0-alpha.11`). Still to do: get it listed.
 3. ~~Add a `catalog.json` for QuPath and document its address in the QuPath guide.~~ Done (`v0.1.0`).
-4. Update the install steps in the Fiji guide, kept in LabConstrictor-Fiji's `docs/user-guide.md` (the QuPath and napari guides are done).
+4. ~~Update the install steps in the three guides.~~ Done.
