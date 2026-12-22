@@ -8,16 +8,18 @@ If you only want to install something, use [Install an app](https://cellmigratio
 
 | What | How people install it today |
 |---|---|
-| Fiji plugin | The jar from the GitHub release, installed by hand ([Fiji guide](https://cellmigrationlab.github.io/LabConstrictor-Site/guides/fiji/)) |
+| Fiji plugin | Fiji's Updater, from the LabConstrictor update site; the Updater also installs new versions ([Fiji guide](https://cellmigrationlab.github.io/LabConstrictor-Site/guides/fiji/)) |
 | napari plugin | `pip install napari-labconstrictor` from PyPI, or by name in napari's plugin manager ([napari guide](https://cellmigrationlab.github.io/LabConstrictor-Site/guides/napari/)) |
 | QuPath extension | QuPath's extension manager, from the LabConstrictor catalog; QuPath announces updates ([QuPath guide](https://cellmigrationlab.github.io/LabConstrictor-Site/guides/qupath/)) |
 | Apps | The installer from the app's GitHub release, found through its page in the LabConstrictor App Centre |
 
-Every release is a GitHub release made by a maintainer. The QuPath extension is also in a QuPath extension catalog, and the napari plugin and Tools are also on PyPI; the Fiji plugin is not yet in a Fiji update site.
+Every release is a GitHub release made by a maintainer. The Fiji plugin is also on a Fiji update site, the QuPath extension is also in a QuPath extension catalog, and the napari plugin and Tools are also on PyPI.
 
 ## Fiji
 
-Each release of [LabConstrictor-Fiji](https://github.com/CellMigrationLab/LabConstrictor-Fiji/releases) carries `labconstrictor-fiji-<tag>.jar`, a script zip and `SHA256SUMS`. People install the jar by hand, as the [Fiji guide](https://cellmigrationlab.github.io/LabConstrictor-Site/guides/fiji/) says, and replace it by hand to update.
+Each release of [LabConstrictor-Fiji](https://github.com/CellMigrationLab/LabConstrictor-Fiji/releases) carries `labconstrictor-fiji-<tag>.jar`, a script zip and `SHA256SUMS`.
+
+People install and update the plugin with Fiji's **Help > Update...**, from the update site <https://sites.imagej.net/LabConstrictor/>, as the [Fiji guide](https://cellmigrationlab.github.io/LabConstrictor-Site/guides/fiji/) says. After a release's jar is built, tested and attached, the `update-site` workflow uploads it to the site. The site has no channel for test versions, so everybody who follows it gets every upload: only the release that GitHub marks as "Latest" is uploaded, and a prerelease stays off the site. The rules and the setup are in [The Fiji update site](https://cellmigrationlab.github.io/LabConstrictor-Site/guides/fiji-reference/#the-fiji-update-site) of the Fiji reference.
 
 ## napari
 
