@@ -32,6 +32,13 @@ Pages owned elsewhere, which pages here link to and never copy:
 
 Every page a user or a tool author needs is on LabConstrictor-Site; maintainers' material (TESTING.md, REGRESSION_LEDGER.md, SPEC_WRONG_SCIENCE.md, CONFORMANCE.md) stays on GitHub. This repository's GitHub Pages site (<https://cellmigrationlab.github.io/LabConstrictor-Tools/>) is only redirects: `scripts/build_redirect_site.py` sends each address of the old docs site to the page's new home (keeping a `#section`). A new page in docs/ needs a line there (its website address, or `NOT_PUBLISHED` for a maintainers' page), or that build fails.
 
+## Before you say it is done
+
+- `black --check .`, `ruff check .`, `python scripts/check_annotations.py`, `mypy` and `vulture labconstrictor_tools tests/vulture_whitelist.py --min-confidence 80`.
+- In `tests/`: `python -m unittest discover -v -p "test_*.py"`.
+- New tests follow the rule in [docs/TESTING.md](docs/TESTING.md): they call the production code, and work out the expected value without it.
+- Do not loosen a check or a test to make it pass. Say what you ran, and what you could not.
+
 ## Independent review
 
 Before a change to code, checks, Actions, schemas, licences or what becomes public is merged, an agent
