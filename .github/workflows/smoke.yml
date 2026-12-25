@@ -5,6 +5,9 @@ on:
   workflow_dispatch:
   push:
     branches: [claude/smoke-bridge]
+permissions:
+  contents: read
+
 jobs:
   bridge:
     strategy:

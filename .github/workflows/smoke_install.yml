@@ -35,6 +35,9 @@ env:
   TOOLS_MODULE: ${{ inputs.tools_module || 'celltracks_lc_tools' }}
   SMOKE_ARGS: ${{ inputs.smoke_args || '--tool calculate_metrics --param tracks=app/lc_tests/fixtures/tracks.csv --bad-param tracks=/nonexistent/none.csv' }}
 
+permissions:
+  contents: read
+
 jobs:
   build:
     name: Build installer (${{ matrix.os_name }})

@@ -82,6 +82,9 @@ env:
   EXPECTED_HOSTS_OVERRIDE: ${{ inputs.expected_hosts }}
   RS: tests/release_sandbox
 
+permissions:
+  contents: read
+
 jobs:
   sandbox:
     name: Sandbox (${{ matrix.os_name }})
