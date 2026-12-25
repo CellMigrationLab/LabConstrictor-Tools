@@ -1,8 +1,10 @@
-# AGENTS.md
+# Instructions for coding agents
 
 LabConstrictor-Tools is the public Python package that connects LabConstrictor apps to napari, Fiji, QuPath, notebooks and the command line. Every app carries it. What it does: [README](README.md). Which repository does what: [`docs/REPOSITORIES.md`](docs/REPOSITORIES.md).
 
-## The contract shared with the plugins
+## Where each fact lives
+
+### The contract shared with the plugins
 
 This repository owns the rules that the plugins for napari, Fiji and QuPath follow:
 
@@ -18,7 +20,14 @@ A shared rule, limit, message or unit **changes here first**, then in each plugi
 - `tests/quote_vectors.json` is copied into LabConstrictor-Fiji and LabConstrictor-QuPath: change all three.
 - A new marker or feature also needs a Playground case and a check in every plugin: see [Adding a marker](docs/MANIFEST.md#adding-a-marker) and [The Playground rule](docs/TESTING.md#the-playground-rule).
 
-## Rules that protect the science
+### Documentation
+
+Each topic has one owner page, listed with its website address under [Sources of truth](https://github.com/CellMigrationLab/LabConstrictor-Site/blob/main/AGENTS.md#sources-of-truth) in LabConstrictor-Site. Link to it; do not copy its steps or versions.
+
+- The website publishes, from `main`, the pages of `docs/` that its `data/guides.yaml` lists; the others are for maintainers. The first heading is the menu title. Follow its [writing rules](https://github.com/CellMigrationLab/LabConstrictor-Site/blob/main/DESIGN.md).
+- A new page needs a line in `scripts/build_redirect_site.py`, or its build fails. To publish it, add it to `data/guides.yaml` and the table of owners in LabConstrictor-Site.
+
+## What must never happen
 
 A run can succeed and still be wrong. What cannot be done exactly is refused, with one sentence that says why.
 
@@ -27,13 +36,15 @@ A run can succeed and still be wrong. What cannot be done exactly is refused, wi
 - **Pixel size.** Only a number with a length unit counts. An unknown size stays unknown: never assume 1 µm or use the declared default. ([rule](docs/SPEC_WRONG_SCIENCE.md#2-calibration))
 - **The person's files.** `prune` is the only code that deletes results or run records, and only finished folders that carry both markers. ([rule](docs/SPEC_WRONG_SCIENCE.md#3-retention-under-lc_home))
 - **Fallbacks.** The allowed ones are [listed](docs/OPERATIONS.md#deliberate-fallbacks) and written to the log. Add a new one there.
+- **Checks.** Do not loosen a check or a test to make it pass.
 
-## Documentation
+## Releases
 
-Each topic has one owner page, listed with its website address under [Sources of truth](https://github.com/CellMigrationLab/LabConstrictor-Site/blob/main/AGENTS.md#sources-of-truth) in LabConstrictor-Site. Link to it; do not copy its steps or versions.
+Only a maintainer creates tags and releases. Follow [Releases and tags](docs/OPERATIONS.md#releases-and-tags).
 
-- The website publishes, from `main`, the pages of `docs/` that its `data/guides.yaml` lists; the others are for maintainers. The first heading is the menu title. Follow its [writing rules](https://github.com/CellMigrationLab/LabConstrictor-Site/blob/main/DESIGN.md).
-- A new page needs a line in `scripts/build_redirect_site.py`, or its build fails. To publish it, add it to `data/guides.yaml` and the table of owners in LabConstrictor-Site.
+- The version is written once, in `labconstrictor_tools/_version.py`. A code change that a plugin can observe gets a new version in the same pull request.
+- **Never move or recreate a tag**: app installers pin a version. Correct a broken release with the next number.
+- Once the release is on PyPI, the [pin in the template](docs/OPERATIONS.md#pinning-tools-in-app-installers) can move. Update the Tools version in the napari guide.
 
 ## Before you say it is done
 
@@ -52,15 +63,7 @@ Then the tests, which take several minutes: `pip install -e ".[test]"`, then `cd
 - A test calls the production code and works out the expected value without it ([the rule](docs/TESTING.md#the-rule-production-code-independent-oracles)).
 - Every bug gets a test and a row in the [regression ledger](docs/REGRESSION_LEDGER.md).
 - Do not add `from __future__ import annotations` to a file that lacks it: it breaks the reading of tool declarations.
-- Do not loosen a check or a test to make it pass. Say what you ran, and what you could not.
-
-## Releases
-
-Only a maintainer creates tags and releases. Follow [Releases and tags](docs/OPERATIONS.md#releases-and-tags).
-
-- The version is written once, in `labconstrictor_tools/_version.py`. A code change that a plugin can observe gets a new version in the same pull request.
-- **Never move or recreate a tag**: app installers pin a version. Correct a broken release with the next number.
-- Once the release is on PyPI, the [pin in the template](docs/OPERATIONS.md#pinning-tools-in-app-installers) can move. Update the Tools version in the napari guide.
+- Say what you ran, and what you could not.
 
 ## Independent review
 
